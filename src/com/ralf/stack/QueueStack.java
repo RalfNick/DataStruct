@@ -31,7 +31,7 @@ public class QueueStack {
         for (int i = 0; i < size - 1; i++) {
             queue.offer(queue.poll());
         }
-        return queue.poll();
+        return queue.pop();
     }
 
     public int top() {
@@ -45,7 +45,7 @@ public class QueueStack {
         for (int i = 0; i < size - 1; i++) {
             queue.offer(queue.poll());
         }
-        int val = queue.poll();
+        int val = queue.pop();
         queue.offer(val);
         return val;
     }

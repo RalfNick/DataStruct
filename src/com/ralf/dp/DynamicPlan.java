@@ -78,7 +78,7 @@ public class DynamicPlan {
 
     public int minCostClimbingStairs2(int[] cost) {
         int pre = 0;
-        int cur = 0;
+        int cur = Math.min(cost[0], cost[1]);
         for (int i = 2; i <= cost.length; i++) {
             int temp = Math.min(cur + cost[i - 1], pre + cost[i - 2]);
             pre = cur;
@@ -290,9 +290,10 @@ public class DynamicPlan {
         arr[0] = 0;
         for (int i = 1; i <= amount; i++) {
             for (int coin : coins) {
-                if (coin <= i) {
-                    arr[i] = Math.min(arr[i], arr[i - coin] + 1);
+                if (coin > i) {
+                    continue;
                 }
+                arr[i] = Math.min(arr[i], arr[i - coin] + 1);
             }
         }
         return arr[amount] > amount ? -1 : arr[amount];
@@ -747,16 +748,18 @@ public class DynamicPlan {
         int neg = diff / 2;
         int n = nums.length;
         // 方法一：二维数组
-//        int[][] dp = new int[n + 1][neg + 1];
-//        dp[0][0] =1;
-//        for (int i = 0; i < n; i++) {
-//            int temp = nums[i];
-//            for (int j = 0; j <= neg; j++) {
-//                if (j >= temp) {
-//                    dp[i][j] += dp[i - 1][j - temp];
-//                }
-//            }
-//        }
+        int[][] dp = new int[n + 1][neg + 1];
+        dp[0][0] =1;
+        for (int i = 1; i <= n; i++) {
+            int temp = nums[i];
+            for (int j = 0; j <= neg; j++) {
+                if (j >= temp) {
+                    dp[i][j] += dp[i - 1][j - temp];
+                } else {
+                    dp[i][j] += dp[i - 1][j];
+                }
+            }
+        }
 //        return dp[n][neg];
 
         // 方法二：一维数组
@@ -863,10 +866,8 @@ public class DynamicPlan {
         int len1 = word1.length();
         int len2 = word2.length();
         int[][] dp = new int[len1 + 1][len2 + 1];
-        for (int i = 0; i <= len1; i++)
-            dp[i][0] = i;
-        for (int i = 0; i <= len2; i++)
-            dp[0][i] = i;
+        for (int i = 0; i <= len1; i++) dp[i][0] = i;
+        for (int i = 0; i <= len2; i++) dp[0][i] = i;
         for (int i = 1; i <= len1; i++) {
             for (int j = 1; j <= len2; j++) {
                 if (word1.charAt(i - 1) == word2.charAt(j - 1)) {
@@ -985,6 +986,31 @@ public class DynamicPlan {
             max = Math.max(max, dp[i]);
         }
         return max;
+    }
+
+    static int lengthOfLIS2(int[] nums) {
+        if (nums == null || nums.length < 1) {
+            return 0;
+        }
+        int[] tails = new int[nums.length];
+        int res = 0;
+        for (int num : nums) {
+            int i = 0;
+            int j = res;
+            while (i < j) {
+                int mid = (i + j) >> 1;
+                if (tails[mid] < num) {
+                    i = mid + 1;
+                } else {
+                    j = mid;
+                }
+            }
+            tails[i] = num;
+            if (j == res) {
+                res++;
+            }
+        }
+        return res;
     }
 
     /**

@@ -770,7 +770,12 @@ public class MyArrayList {
         for (int num : nums) {
             map.put(num, map.getOrDefault(num, 0) + 1);
         }
-        PriorityQueue<Integer> queue = new PriorityQueue<>(Comparator.comparingInt(map::get));
+        PriorityQueue<Integer> queue = new PriorityQueue<>(new Comparator<Integer>() {
+            @Override
+            public int compare(Integer o1, Integer o2) {
+                return map.get(o1) - map.get(o2);
+            }
+        });
         for (Integer key : map.keySet()) {
             if (queue.size() < k) {
                 queue.offer(key);

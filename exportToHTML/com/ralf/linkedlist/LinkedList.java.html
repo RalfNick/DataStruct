@@ -1,0 +1,994 @@
+<html>
+<head>
+<title>LinkedList.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cc7832;}
+.s1 { color: #a9b7c6;}
+.s2 { color: #629755; font-style: italic;}
+.s3 { color: #6a8759;}
+.s4 { color: #77b767; font-style: italic;}
+.s5 { color: #6897bb;}
+</style>
+</head>
+<body bgcolor="#2b2b2b">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+LinkedList.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">com.ralf.linkedlist</span><span class="s0">;</span>
+
+<span class="s0">import </span><span class="s1">java.util.*</span><span class="s0">;</span>
+
+<span class="s2">/**</span>
+ <span class="s2">* 链表练习</span>
+ <span class="s2">*/</span>
+<span class="s0">class </span><span class="s1">LinkedList {</span>
+
+    <span class="s0">static class </span><span class="s1">ListNode {</span>
+        <span class="s0">public int </span><span class="s1">val</span><span class="s0">;</span>
+        <span class="s0">public </span><span class="s1">ListNode next</span><span class="s0">;</span>
+
+        <span class="s0">public </span><span class="s1">ListNode(</span><span class="s0">int </span><span class="s1">val) {</span>
+            <span class="s0">this</span><span class="s1">.val = val</span><span class="s0">;</span>
+        <span class="s1">}</span>
+    <span class="s1">}</span>
+
+    <span class="s0">static </span><span class="s1">String print(ListNode head) {</span>
+        <span class="s1">ListNode node = head</span><span class="s0">;</span>
+        <span class="s1">StringBuilder stringBuilder = </span><span class="s0">new </span><span class="s1">StringBuilder()</span><span class="s0">;</span>
+        <span class="s1">stringBuilder.append(</span><span class="s3">&quot;[&quot;</span><span class="s1">)</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(node != </span><span class="s0">null </span><span class="s1">&amp;&amp; node.next != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">stringBuilder.append(node.val).append(</span><span class="s3">&quot;--&gt;&quot;</span><span class="s1">)</span><span class="s0">;</span>
+            <span class="s1">node = node.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">if </span><span class="s1">(node != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">stringBuilder.append(node.val)</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">stringBuilder.append(</span><span class="s3">&quot;]&quot;</span><span class="s1">)</span><span class="s0">;</span>
+        <span class="s0">return </span><span class="s1">stringBuilder.toString()</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 链表反转</span>
+     <span class="s2">* 206</span>
+     <span class="s2">* 给你单链表的头节点 head ，请你反转链表，并返回反转后的链表。</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/reverse-linked-list/&quot;&gt;</span><span class="s2">描述</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode revert(ListNode head) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return </span><span class="s1">head</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode pre = </span><span class="s0">null;</span>
+        <span class="s1">ListNode node = head</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(node != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">ListNode next = node.next</span><span class="s0">;</span>
+            <span class="s1">node.next = pre</span><span class="s0">;</span>
+            <span class="s1">pre = node</span><span class="s0">;</span>
+            <span class="s1">node = next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">return </span><span class="s1">pre</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 链表反转递归</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode revert1(ListNode head) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return </span><span class="s1">head</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode newHead = revert1(head.next)</span><span class="s0">;</span>
+        <span class="s1">head.next.next = head</span><span class="s0">;</span>
+        <span class="s1">head.next = </span><span class="s0">null;</span>
+        <span class="s0">return </span><span class="s1">newHead</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 24 两两交换链表中的节点</span>
+     <span class="s2">* 给你单链表的头指针 head 和两个整数 left 和 right ，其中 left &lt;= right 。请你反转从位置 left 到位置 right 的链表节点，返回 反转后的链表 。</span>
+     <span class="s2">* * </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/swap-nodes-in-pairs/?envType=list&amp;envId=kb1y1iQ5&quot;&gt;</span><span class="s2">Leet Code</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode swapPairs(ListNode head) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return </span><span class="s1">head</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode second = head.next</span><span class="s0">;</span>
+        <span class="s1">ListNode third = second.next</span><span class="s0">;</span>
+        <span class="s1">second.next = head</span><span class="s0">;</span>
+        <span class="s1">head.next = swapPairs(third)</span><span class="s0">;</span>
+        <span class="s0">return </span><span class="s1">second</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s0">static </span><span class="s1">ListNode swapPairs2(ListNode head) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return </span><span class="s1">head</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode dummy = </span><span class="s0">new </span><span class="s1">ListNode(-</span><span class="s5">1</span><span class="s1">)</span><span class="s0">;</span>
+        <span class="s1">dummy.next = head</span><span class="s0">;</span>
+        <span class="s1">ListNode node = dummy</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(node.next != </span><span class="s0">null </span><span class="s1">&amp;&amp; node.next.next != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">ListNode start = node.next</span><span class="s0">;</span>
+            <span class="s1">ListNode end = start.next</span><span class="s0">;</span>
+            <span class="s1">start.next = end.next</span><span class="s0">;</span>
+            <span class="s1">end.next = start</span><span class="s0">;</span>
+            <span class="s1">node.next = end</span><span class="s0">;</span>
+            <span class="s1">node = start</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">return </span><span class="s1">dummy.next</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 92 链表反转II</span>
+     <span class="s2">* 给你单链表的头指针 head 和两个整数 left 和 right ，其中 left &lt;= right 。请你反转从位置 left 到位置 right 的链表节点，返回 反转后的链表 。</span>
+     <span class="s2">* * </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/reverse-linked-list-ii/description/?envType=list&amp;envId=0e81BPqb&quot;&gt;</span><span class="s2">Leet Code</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode reverseBetween(ListNode head</span><span class="s0">, int </span><span class="s1">left</span><span class="s0">, int </span><span class="s1">right) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return </span><span class="s1">head</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode dummy = </span><span class="s0">new </span><span class="s1">ListNode(-</span><span class="s5">1</span><span class="s1">)</span><span class="s0">;</span>
+        <span class="s1">dummy.next = head</span><span class="s0">;</span>
+        <span class="s1">ListNode node = dummy</span><span class="s0">;</span>
+        <span class="s0">for </span><span class="s1">(</span><span class="s0">int </span><span class="s1">i = </span><span class="s5">1</span><span class="s0">; </span><span class="s1">i &lt; left</span><span class="s0">; </span><span class="s1">i++) {</span>
+            <span class="s1">node = node.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode rNode = node.next</span><span class="s0">;</span>
+        <span class="s0">for </span><span class="s1">(</span><span class="s0">int </span><span class="s1">i = </span><span class="s5">0</span><span class="s0">; </span><span class="s1">i &lt; right - left</span><span class="s0">; </span><span class="s1">i++) {</span>
+            <span class="s1">rNode = rNode.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode next = rNode.next</span><span class="s0">;</span>
+        <span class="s1">rNode.next = </span><span class="s0">null;</span>
+        <span class="s1">ListNode lNode = node.next</span><span class="s0">;</span>
+        <span class="s1">ListNode cur = node.next</span><span class="s0">;</span>
+        <span class="s1">ListNode pre = </span><span class="s0">null;</span>
+        <span class="s0">while </span><span class="s1">(cur != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">ListNode temp = cur.next</span><span class="s0">;</span>
+            <span class="s1">cur.next = pre</span><span class="s0">;</span>
+            <span class="s1">pre = cur</span><span class="s0">;</span>
+            <span class="s1">cur = temp</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">node.next = rNode</span><span class="s0">;</span>
+        <span class="s1">lNode.next = next</span><span class="s0">;</span>
+        <span class="s0">return </span><span class="s1">dummy.next</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s0">static </span><span class="s1">ListNode reverseBetween2(ListNode head</span><span class="s0">, int </span><span class="s1">left</span><span class="s0">, int </span><span class="s1">right) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return </span><span class="s1">head</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode dummy = </span><span class="s0">new </span><span class="s1">ListNode(-</span><span class="s5">1</span><span class="s1">)</span><span class="s0">;</span>
+        <span class="s1">dummy.next = head</span><span class="s0">;</span>
+        <span class="s1">ListNode pre = dummy</span><span class="s0">;</span>
+        <span class="s0">for </span><span class="s1">(</span><span class="s0">int </span><span class="s1">i = </span><span class="s5">1</span><span class="s0">; </span><span class="s1">i &lt; left</span><span class="s0">; </span><span class="s1">i++) {</span>
+            <span class="s1">pre = pre.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode start = pre.next</span><span class="s0">;</span>
+        <span class="s0">for </span><span class="s1">(</span><span class="s0">int </span><span class="s1">i = </span><span class="s5">0</span><span class="s0">; </span><span class="s1">i &lt; right - left</span><span class="s0">; </span><span class="s1">i++) {</span>
+            <span class="s1">ListNode next = start.next</span><span class="s0">;</span>
+            <span class="s1">start.next = next.next</span><span class="s0">;</span>
+            <span class="s1">next.next = pre.next</span><span class="s0">;</span>
+            <span class="s1">pre.next = next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">return </span><span class="s1">dummy.next</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 是否是回文链表</span>
+     <span class="s2">* 234</span>
+     <span class="s2">* 给你一个单链表的头节点 head ，请你判断该链表是否为回文链表。如果是，返回 true ；否则，返回 false</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/palindrome-linked-list/&quot;&gt;</span><span class="s2">描述</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">*/</span>
+    <span class="s0">static boolean </span><span class="s1">isPalindrome(ListNode head) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return true;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode firstHalf = findMiddle(head)</span><span class="s0">;</span>
+        <span class="s1">ListNode secondHalf = revert(firstHalf.next)</span><span class="s0">;</span>
+
+        <span class="s1">ListNode node1 = head</span><span class="s0">;</span>
+        <span class="s1">ListNode node2 = secondHalf</span><span class="s0">;</span>
+        <span class="s0">boolean </span><span class="s1">isPalindrome = </span><span class="s0">true;</span>
+        <span class="s0">while </span><span class="s1">(node2 != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">if </span><span class="s1">(node1.val != node2.val) {</span>
+                <span class="s1">isPalindrome = </span><span class="s0">false;</span>
+                <span class="s0">break;</span>
+            <span class="s1">}</span>
+            <span class="s1">node2 = node2.next</span><span class="s0">;</span>
+            <span class="s1">node1 = node1.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">firstHalf.next = revert(secondHalf)</span><span class="s0">;</span>
+        <span class="s0">return </span><span class="s1">isPalindrome</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 是否是回文链表</span>
+     <span class="s2">* 递归</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode palindromeHead = </span><span class="s0">null;</span>
+
+    <span class="s0">static boolean </span><span class="s1">isPalindrome1(ListNode head) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return true;</span>
+        <span class="s1">}</span>
+        <span class="s1">palindromeHead = head</span><span class="s0">;</span>
+        <span class="s0">return </span><span class="s1">checkPalindrome(head)</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s0">static boolean </span><span class="s1">checkPalindrome(ListNode head) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return true;</span>
+        <span class="s1">}</span>
+        <span class="s0">if </span><span class="s1">(!checkPalindrome(head.next)) {</span>
+            <span class="s0">return false;</span>
+        <span class="s1">}</span>
+        <span class="s0">if </span><span class="s1">(head.val != palindromeHead.val) {</span>
+            <span class="s0">return false;</span>
+        <span class="s1">}</span>
+        <span class="s1">palindromeHead = palindromeHead.next</span><span class="s0">;</span>
+        <span class="s0">return true;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 找到链表的中点</span>
+     <span class="s2">* 如果是偶数找到中间第一个节点</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode findMiddle(ListNode head) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return </span><span class="s1">head</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode fast = head</span><span class="s0">;</span>
+        <span class="s1">ListNode slow = head</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(fast.next != </span><span class="s0">null </span><span class="s1">&amp;&amp; fast.next.next != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">fast = fast.next.next</span><span class="s0">;</span>
+            <span class="s1">slow = slow.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">return </span><span class="s1">slow</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 876 链表的中间节点：</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/middle-of-the-linked-list/description/&quot;&gt;</span><span class="s2">描述</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">* 题解：</span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/middle-of-the-linked-list/solutions/165152/kuai-man-zhi-zhen-zhu-yao-zai-yu-diao-shi-by-liwei/&quot;&gt;</span><span class="s2">题解</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">* 给你单链表的头结点 head ，请你找出并返回链表的中间结点，如果有两个中间结点，则返回第二个中间结点。</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode middleNode(ListNode head) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return </span><span class="s1">head</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode fast = head</span><span class="s0">;</span>
+        <span class="s1">ListNode slow = head</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(fast != </span><span class="s0">null </span><span class="s1">&amp;&amp; fast.next != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">slow = slow.next</span><span class="s0">;</span>
+            <span class="s1">fast = fast.next.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">return </span><span class="s1">slow</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 141 环形链表：</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/linked-list-cycle/&quot;&gt;&lt;/a&gt;</span>
+     <span class="s2">* 给你一个链表的头节点 head ，判断链表中是否有环。</span>
+     <span class="s2">*/</span>
+    <span class="s0">static boolean </span><span class="s1">hasCycle(ListNode head) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return false;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode fast = head</span><span class="s0">;</span>
+        <span class="s1">ListNode slow = head</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(fast != </span><span class="s0">null </span><span class="s1">&amp;&amp; fast.next != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">fast = fast.next.next</span><span class="s0">;</span>
+            <span class="s1">slow = slow.next</span><span class="s0">;</span>
+            <span class="s0">if </span><span class="s1">(fast == slow) {</span>
+                <span class="s0">return true;</span>
+            <span class="s1">}</span>
+        <span class="s1">}</span>
+        <span class="s0">return false;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 142 环形链表II</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/linked-list-cycle-ii/description/&quot;&gt;</span><span class="s2">...</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">* 给定一个链表的头节点  head ，返回链表开始入环的第一个节点。 如果链表无环，则返回 null。</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode detectCycle(ListNode head) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return null;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode fast = head</span><span class="s0">;</span>
+        <span class="s1">ListNode slow = head</span><span class="s0">;</span>
+        <span class="s0">boolean </span><span class="s1">hasCycle = </span><span class="s0">false;</span>
+        <span class="s0">while </span><span class="s1">(fast != </span><span class="s0">null </span><span class="s1">&amp;&amp; fast.next != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">fast = fast.next.next</span><span class="s0">;</span>
+            <span class="s1">slow = slow.next</span><span class="s0">;</span>
+            <span class="s0">if </span><span class="s1">(fast == slow) {</span>
+                <span class="s1">hasCycle = </span><span class="s0">true;</span>
+                <span class="s0">break;</span>
+            <span class="s1">}</span>
+        <span class="s1">}</span>
+        <span class="s0">if </span><span class="s1">(hasCycle) {</span>
+            <span class="s1">fast = head</span><span class="s0">;</span>
+            <span class="s0">while </span><span class="s1">(slow != fast) {</span>
+                <span class="s1">slow = slow.next</span><span class="s0">;</span>
+                <span class="s1">fast = fast.next</span><span class="s0">;</span>
+            <span class="s1">}</span>
+            <span class="s0">return </span><span class="s1">slow</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">return null;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 160 相交链表</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/intersection-of-two-linked-lists/description/&quot;&gt;</span><span class="s2">题目描述</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">* 给你两个单链表的头节点 headA 和 headB ，请你找出并返回两个单链表相交的起始节点。如果两个链表不存在相交节点，返回 null 。</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode getIntersectionNode(ListNode headA</span><span class="s0">, </span><span class="s1">ListNode headB) {</span>
+        <span class="s0">if </span><span class="s1">(headA == </span><span class="s0">null </span><span class="s1">|| headB == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return null;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode p1 = headA</span><span class="s0">;</span>
+        <span class="s1">ListNode p2 = headB</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(p1 != p2) {</span>
+            <span class="s1">p1 = p1 == </span><span class="s0">null </span><span class="s1">? headB : p1.next</span><span class="s0">;</span>
+            <span class="s1">p2 = p2 == </span><span class="s0">null </span><span class="s1">? headA : p2.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">return </span><span class="s1">p1</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 19. 删除链表的倒数第 N 个结点</span>
+     <span class="s2">* 给你一个链表，删除链表的倒数第 n 个结点，并且返回链表的头结点。</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/remove-nth-node-from-end-of-list/&quot;&gt;</span><span class="s2">描述</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode removeNthFromEnd(ListNode head</span><span class="s0">, int </span><span class="s1">n) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return null;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode dummy = </span><span class="s0">new </span><span class="s1">ListNode(-</span><span class="s5">1</span><span class="s1">)</span><span class="s0">;</span>
+        <span class="s1">dummy.next = head</span><span class="s0">;</span>
+        <span class="s1">ListNode fast = dummy</span><span class="s0">;</span>
+        <span class="s1">ListNode slow = dummy</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(fast.next != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">if </span><span class="s1">(n &lt;= </span><span class="s5">0</span><span class="s1">) {</span>
+                <span class="s1">slow = slow.next</span><span class="s0">;</span>
+            <span class="s1">}</span>
+            <span class="s1">n--</span><span class="s0">;</span>
+            <span class="s1">fast = fast.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">if </span><span class="s1">(slow.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return null;</span>
+        <span class="s1">}</span>
+        <span class="s1">slow.next = slow.next.next</span><span class="s0">;</span>
+        <span class="s0">return </span><span class="s1">dummy.next</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 面试题 02.02. 返回倒数第 k 个节点</span>
+     <span class="s2">* 实现一种算法，找出单向链表中倒数第 k 个节点。返回该节点的值。</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/kth-node-from-end-of-list-lcci/description//&quot;&gt;</span><span class="s2">描述</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">*/</span>
+    <span class="s0">static int </span><span class="s1">kthToLast(ListNode head</span><span class="s0">, int </span><span class="s1">k) {</span>
+        <span class="s1">ListNode dummy = </span><span class="s0">new </span><span class="s1">ListNode(-</span><span class="s5">1</span><span class="s1">)</span><span class="s0">;</span>
+        <span class="s1">dummy.next = head</span><span class="s0">;</span>
+        <span class="s1">ListNode fast = dummy</span><span class="s0">;</span>
+        <span class="s1">ListNode slow = dummy</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(fast.next != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">if </span><span class="s1">(k &lt;= </span><span class="s5">0</span><span class="s1">) {</span>
+                <span class="s1">slow = slow.next</span><span class="s0">;</span>
+            <span class="s1">}</span>
+            <span class="s1">k--</span><span class="s0">;</span>
+            <span class="s1">fast = fast.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">return </span><span class="s1">slow.next.val</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 2 两数相加</span>
+     <span class="s2">* 给你两个 非空 的链表，表示两个非负的整数。它们每位数字都是按照 逆序 的方式存储的，并且每个节点只能存储 一位 数字。</span>
+     <span class="s2">* 请你将两个数相加，并以相同形式返回一个表示和的链表。</span>
+     <span class="s2">* 你可以假设除了数字 0 之外，这两个数都不会以 0 开头。</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/add-two-numbers/description/?envType=list&amp;envId=0e81BPqb//&quot;&gt;</span><span class="s2">LeetCode</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode addTwoNumbers(ListNode l1</span><span class="s0">, </span><span class="s1">ListNode l2) {</span>
+        <span class="s1">ListNode dummy = </span><span class="s0">new </span><span class="s1">ListNode(-</span><span class="s5">1</span><span class="s1">)</span><span class="s0">;</span>
+        <span class="s1">ListNode current = dummy</span><span class="s0">;</span>
+        <span class="s0">int </span><span class="s1">carry = </span><span class="s5">0</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(l1 != </span><span class="s0">null </span><span class="s1">|| l2 != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">int </span><span class="s1">num1 = l1 == </span><span class="s0">null </span><span class="s1">? </span><span class="s5">0 </span><span class="s1">: l1.val</span><span class="s0">;</span>
+            <span class="s0">int </span><span class="s1">num2 = l2 == </span><span class="s0">null </span><span class="s1">? </span><span class="s5">0 </span><span class="s1">: l2.val</span><span class="s0">;</span>
+            <span class="s0">int </span><span class="s1">sum = num1 + num2 + carry</span><span class="s0">;</span>
+            <span class="s1">carry = sum / </span><span class="s5">10</span><span class="s0">;</span>
+            <span class="s1">sum = sum % </span><span class="s5">10</span><span class="s0">;</span>
+            <span class="s1">current.next = </span><span class="s0">new </span><span class="s1">ListNode(sum)</span><span class="s0">;</span>
+            <span class="s1">current = current.next</span><span class="s0">;</span>
+            <span class="s0">if </span><span class="s1">(l1 != </span><span class="s0">null</span><span class="s1">) {</span>
+                <span class="s1">l1 = l1.next</span><span class="s0">;</span>
+            <span class="s1">}</span>
+            <span class="s0">if </span><span class="s1">(l2 != </span><span class="s0">null</span><span class="s1">) {</span>
+                <span class="s1">l2 = l2.next</span><span class="s0">;</span>
+            <span class="s1">}</span>
+        <span class="s1">}</span>
+        <span class="s0">if </span><span class="s1">(carry != </span><span class="s5">0</span><span class="s1">) {</span>
+            <span class="s1">current.next = </span><span class="s0">new </span><span class="s1">ListNode(carry)</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">return </span><span class="s1">dummy.next</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 445. 两数相加 II</span>
+     <span class="s2">* 给你两个 非空 链表来代表两个非负整数。数字最高位位于链表开始位置。它们的每个节点只存储一位数字。将这两数相加会返回一个新的链表。</span>
+     <span class="s2">* 你可以假设除了数字 0 之外，这两个数字都不会以零开头。</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/add-two-numbers-ii/description/?envType=list&amp;envId=0e81BPqb//&quot;&gt;</span><span class="s2">LeetCode</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode addTwoNumbersII(ListNode l1</span><span class="s0">, </span><span class="s1">ListNode l2) {</span>
+        <span class="s1">Deque&lt;Integer&gt; stack1 = </span><span class="s0">new </span><span class="s1">ArrayDeque&lt;&gt;()</span><span class="s0">;</span>
+        <span class="s1">Deque&lt;Integer&gt; stack2 = </span><span class="s0">new </span><span class="s1">ArrayDeque&lt;&gt;()</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(l1 != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">stack1.push(l1.val)</span><span class="s0">;</span>
+            <span class="s1">l1 = l1.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">while </span><span class="s1">(l2 != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">stack2.push(l2.val)</span><span class="s0">;</span>
+            <span class="s1">l2 = l2.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode next = </span><span class="s0">null;</span>
+        <span class="s1">ListNode head = </span><span class="s0">null;</span>
+        <span class="s0">int </span><span class="s1">carry = </span><span class="s5">0</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(!stack1.isEmpty() || !stack2.isEmpty()) {</span>
+            <span class="s0">int </span><span class="s1">num1 = stack1.isEmpty() ? </span><span class="s5">0 </span><span class="s1">: stack1.pop()</span><span class="s0">;</span>
+            <span class="s0">int </span><span class="s1">num2 = stack2.isEmpty() ? </span><span class="s5">0 </span><span class="s1">: stack2.pop()</span><span class="s0">;</span>
+            <span class="s0">int </span><span class="s1">sum = num1 + num2 + carry</span><span class="s0">;</span>
+            <span class="s1">carry = sum / </span><span class="s5">10</span><span class="s0">;</span>
+            <span class="s1">sum = sum % </span><span class="s5">10</span><span class="s0">;</span>
+            <span class="s1">head = </span><span class="s0">new </span><span class="s1">ListNode(sum)</span><span class="s0">;</span>
+            <span class="s1">head.next = next</span><span class="s0">;</span>
+            <span class="s1">next = head</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">if </span><span class="s1">(carry != </span><span class="s5">0</span><span class="s1">) {</span>
+            <span class="s1">head = </span><span class="s0">new </span><span class="s1">ListNode(carry)</span><span class="s0">;</span>
+            <span class="s1">head.next = next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">return </span><span class="s1">head</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 2 03. 移除链表元素</span>
+     <span class="s2">* 给你一个链表的头节点 head 和一个整数 val ，请你删除链表中所有满足 Node.val == val 的节点，并返回 新的头节点</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/remove-linked-list-elements/description/?envType=list&amp;envId=kb1y1iQ5&quot;&gt;</span><span class="s2">LeetCode</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode removeElements(ListNode head</span><span class="s0">, int </span><span class="s1">val) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return null;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode dummy = </span><span class="s0">new </span><span class="s1">ListNode(-</span><span class="s5">1</span><span class="s1">)</span><span class="s0">;</span>
+        <span class="s1">dummy.next = head</span><span class="s0">;</span>
+        <span class="s1">ListNode node = dummy</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(node.next != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">if </span><span class="s1">(node.next.val == val) {</span>
+                <span class="s1">node.next = node.next.next</span><span class="s0">;</span>
+            <span class="s1">} </span><span class="s0">else </span><span class="s1">{</span>
+                <span class="s1">node = node.next</span><span class="s0">;</span>
+            <span class="s1">}</span>
+        <span class="s1">}</span>
+        <span class="s0">return </span><span class="s1">dummy.next</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 83. 删除排序链表中的重复元素</span>
+     <span class="s2">* 给定一个已排序的链表的头 head ， 删除所有重复的元素，使每个元素只出现一次 。返回 已排序的链表</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/remove-duplicates-from-sorted-list/description/?envType=list&amp;envId=0e81BPqb&quot;&gt;</span><span class="s2">LeetCode</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode deleteDuplicates(ListNode head) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return </span><span class="s1">head</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode node = head</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(node.next != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">if </span><span class="s1">(node.val == node.next.val) {</span>
+                <span class="s1">node.next = node.next.next</span><span class="s0">;</span>
+            <span class="s1">} </span><span class="s0">else </span><span class="s1">{</span>
+                <span class="s1">node = node.next</span><span class="s0">;</span>
+            <span class="s1">}</span>
+        <span class="s1">}</span>
+        <span class="s0">return </span><span class="s1">head</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 82. 删除排序链表中的重复元素 II</span>
+     <span class="s2">* 给定一个已排序的链表的头 head ， 删除原始链表中所有重复数字的节点，只留下不同的数字 。返回 已排序的链表 。</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/remove-duplicates-from-sorted-list-ii/description/?envType=list&amp;envId=0e81BPqb&quot;&gt;</span><span class="s2">LeetCode</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode deleteDuplicatesII(ListNode head) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return </span><span class="s1">head</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode dummy = </span><span class="s0">new </span><span class="s1">ListNode(-</span><span class="s5">1</span><span class="s1">)</span><span class="s0">;</span>
+        <span class="s1">dummy.next = head</span><span class="s0">;</span>
+        <span class="s1">ListNode node = dummy.next</span><span class="s0">;</span>
+        <span class="s1">ListNode pre = dummy</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(node != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">ListNode cur = node</span><span class="s0">;</span>
+            <span class="s0">while </span><span class="s1">(cur.next != </span><span class="s0">null </span><span class="s1">&amp;&amp; cur.val == cur.next.val) {</span>
+                <span class="s1">cur = cur.next</span><span class="s0">;</span>
+            <span class="s1">}</span>
+            <span class="s0">if </span><span class="s1">(pre.next == cur) {</span>
+                <span class="s1">pre = pre.next</span><span class="s0">;</span>
+            <span class="s1">} </span><span class="s0">else </span><span class="s1">{</span>
+                <span class="s1">pre.next = cur.next</span><span class="s0">;</span>
+            <span class="s1">}</span>
+            <span class="s1">node = node.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">return </span><span class="s1">dummy.next</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s0">static </span><span class="s1">ListNode deleteDuplicatesIIRecursion(ListNode head) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return </span><span class="s1">head</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">if </span><span class="s1">(head.val != head.next.val) {</span>
+            <span class="s1">head.next = deleteDuplicatesIIRecursion(head.next)</span><span class="s0">;</span>
+        <span class="s1">} </span><span class="s0">else </span><span class="s1">{</span>
+            <span class="s1">ListNode cur = head.next</span><span class="s0">;</span>
+            <span class="s0">while </span><span class="s1">(cur != </span><span class="s0">null </span><span class="s1">&amp;&amp; cur.val == head.val) {</span>
+                <span class="s1">cur = cur.next</span><span class="s0">;</span>
+            <span class="s1">}</span>
+            <span class="s0">return </span><span class="s1">deleteDuplicatesIIRecursion(cur)</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">return </span><span class="s1">head</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 328. 奇偶链表</span>
+     <span class="s2">* 给定单链表的头节点 head ，将所有索引为奇数的节点和索引为偶数的节点分别组合在一起，然后返回重新排序的列表。</span>
+     <span class="s2">* 第一个节点的索引被认为是 奇数 ， 第二个节点的索引为 偶数 ，以此类推。</span>
+     <span class="s2">* 请注意，偶数组和奇数组内部的相对顺序应该与输入时保持一致。</span>
+     <span class="s2">* 你必须在 O(1) 的额外空间复杂度和 O(n) 的时间复杂度下解决这个问题。</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/odd-even-linked-list/description/?envType=list&amp;envId=kb1y1iQ5&quot;&gt;</span><span class="s2">LeetCode</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode oddEvenList(ListNode head) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return </span><span class="s1">head</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode odd = head</span><span class="s0">;</span>
+        <span class="s1">ListNode evenHead = head.next</span><span class="s0">;</span>
+        <span class="s1">ListNode even = head.next</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(even != </span><span class="s0">null </span><span class="s1">&amp;&amp; even.next != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">odd.next = even.next</span><span class="s0">;</span>
+            <span class="s1">odd = odd.next</span><span class="s0">;</span>
+            <span class="s1">even.next = odd.next</span><span class="s0">;</span>
+            <span class="s1">even = even.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">odd.next = evenHead</span><span class="s0">;</span>
+        <span class="s0">return </span><span class="s1">head</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 237. 删除链表中的节点</span>
+     <span class="s2">* 有一个单链表的 head，我们想删除它其中的一个节点 node。</span>
+     <span class="s2">* 给你一个需要删除的节点 node 。你将 无法访问 第一个节点  head。</span>
+     <span class="s2">* 链表的所有值都是 唯一的，并且保证给定的节点 node 不是链表中的最后一个节点。</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/delete-node-in-a-linked-list/description/?envType=list&amp;envId=kb1y1iQ5&quot;&gt;</span><span class="s2">LeetCode</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">*/</span>
+    <span class="s0">static void </span><span class="s1">deleteNode(ListNode node) {</span>
+        <span class="s0">if </span><span class="s1">(node == </span><span class="s0">null </span><span class="s1">|| node.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return;</span>
+        <span class="s1">}</span>
+        <span class="s1">node.val = node.next.val</span><span class="s0">;</span>
+        <span class="s1">node.next = node.next.next</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 86. 分隔链表</span>
+     <span class="s2">* 给你一个链表的头节点 head 和一个特定值 x ，请你对链表进行分隔，使得所有 小于 x 的节点都出现在 大于或等于 x 的节点之前。</span>
+     <span class="s2">* 你应当 保留 两个分区中每个节点的初始相对位置。</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/partition-list/description/?envType=list&amp;envId=kb1y1iQ5&quot;&gt;</span><span class="s2">LeetCode</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode partition(ListNode head</span><span class="s0">, int </span><span class="s1">x) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return </span><span class="s1">head</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode smallHead = </span><span class="s0">new </span><span class="s1">ListNode(-</span><span class="s5">1</span><span class="s1">)</span><span class="s0">;</span>
+        <span class="s1">ListNode small = smallHead</span><span class="s0">;</span>
+        <span class="s1">ListNode largeHead = </span><span class="s0">new </span><span class="s1">ListNode(-</span><span class="s5">1</span><span class="s1">)</span><span class="s0">;</span>
+        <span class="s1">ListNode large = largeHead</span><span class="s0">;</span>
+        <span class="s1">ListNode cur = head</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(cur != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">if </span><span class="s1">(cur.val &lt; x) {</span>
+                <span class="s1">small.next = cur</span><span class="s0">;</span>
+                <span class="s1">small = small.next</span><span class="s0">;</span>
+            <span class="s1">} </span><span class="s0">else </span><span class="s1">{</span>
+                <span class="s1">large.next = cur</span><span class="s0">;</span>
+                <span class="s1">large = large.next</span><span class="s0">;</span>
+            <span class="s1">}</span>
+            <span class="s1">cur = cur.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">large.next = </span><span class="s0">null;</span>
+        <span class="s1">small.next = largeHead.next</span><span class="s0">;</span>
+        <span class="s0">return </span><span class="s1">smallHead.next</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 147. 对链表进行插入排序</span>
+     <span class="s2">* 给定单个链表的头 head ，使用 插入排序 对链表进行排序，并返回 排序后链表的头 。</span>
+     <span class="s2">* 插入排序 算法的步骤:</span>
+     <span class="s2">* 插入排序是迭代的，每次只移动一个元素，直到所有元素可以形成一个有序的输出列表。</span>
+     <span class="s2">* 每次迭代中，插入排序只从输入数据中移除一个待排序的元素，找到它在序列中适当的位置，并将其插入。</span>
+     <span class="s2">* 重复直到所有输入数据插入完为止。</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/insertion-sort-list/description/?envType=list&amp;envId=kb1y1iQ5&quot;&gt;</span><span class="s2">LeetCode</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode insertionSortList(ListNode head) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return </span><span class="s1">head</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode dummy = </span><span class="s0">new </span><span class="s1">ListNode(-</span><span class="s5">1</span><span class="s1">)</span><span class="s0">;</span>
+        <span class="s1">dummy.next = head</span><span class="s0">;</span>
+        <span class="s1">ListNode node = head.next</span><span class="s0">;</span>
+        <span class="s1">ListNode pre = head</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(node != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">if </span><span class="s1">(pre.val &lt;= node.val) {</span>
+                <span class="s1">pre = node</span><span class="s0">;</span>
+            <span class="s1">} </span><span class="s0">else </span><span class="s1">{</span>
+                <span class="s1">ListNode cur = dummy</span><span class="s0">;</span>
+                <span class="s0">while </span><span class="s1">(cur.next.val &lt;= node.val) {</span>
+                    <span class="s1">cur = cur.next</span><span class="s0">;</span>
+                <span class="s1">}</span>
+                <span class="s1">pre.next = node.next</span><span class="s0">;</span>
+                <span class="s1">node.next = cur.next</span><span class="s0">;</span>
+                <span class="s1">cur.next = node</span><span class="s0">;</span>
+            <span class="s1">}</span>
+            <span class="s1">node = pre.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">return </span><span class="s1">dummy.next</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 148. 排序链表</span>
+     <span class="s2">* 给你链表的头结点 head ，请将其按 升序 排列并返回 排序后的链表 。</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/sort-list/description/&quot;&gt;</span><span class="s2">LeetCode</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode sortList(ListNode head) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return </span><span class="s1">head</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode fast = head.next</span><span class="s0">;</span>
+        <span class="s1">ListNode slow = head</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(fast != </span><span class="s0">null </span><span class="s1">&amp;&amp; fast.next != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">fast = fast.next.next</span><span class="s0">;</span>
+            <span class="s1">slow = slow.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode middle = slow.next</span><span class="s0">;</span>
+        <span class="s1">slow.next = </span><span class="s0">null;</span>
+        <span class="s1">ListNode left = sortList(head)</span><span class="s0">;</span>
+        <span class="s1">ListNode right = sortList(middle)</span><span class="s0">;</span>
+        <span class="s0">return </span><span class="s1">mergeTwoLists(left</span><span class="s0">, </span><span class="s1">right)</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 21. 合并两个有序链表</span>
+     <span class="s2">* 给你链表的头结点 head ，请将其按 升序 排列并返回 排序后的链表 。</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/sort-list/description/&quot;&gt;</span><span class="s2">LeetCode</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode mergeTwoLists(ListNode list1</span><span class="s0">, </span><span class="s1">ListNode list2) {</span>
+        <span class="s0">if </span><span class="s1">(list1 == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return </span><span class="s1">list2</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">if </span><span class="s1">(list2 == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return </span><span class="s1">list1</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode dummy = </span><span class="s0">new </span><span class="s1">ListNode(-</span><span class="s5">1</span><span class="s1">)</span><span class="s0">;</span>
+        <span class="s1">ListNode cur = dummy</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(list1 != </span><span class="s0">null </span><span class="s1">&amp;&amp; list2 != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">if </span><span class="s1">(list1.val &lt; list2.val) {</span>
+                <span class="s1">cur.next = list1</span><span class="s0">;</span>
+                <span class="s1">list1 = list1.next</span><span class="s0">;</span>
+            <span class="s1">} </span><span class="s0">else </span><span class="s1">{</span>
+                <span class="s1">cur.next = list2</span><span class="s0">;</span>
+                <span class="s1">list2 = list2.next</span><span class="s0">;</span>
+            <span class="s1">}</span>
+            <span class="s1">cur = cur.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">cur.next = list1 == </span><span class="s0">null </span><span class="s1">? list2 : list1</span><span class="s0">;</span>
+        <span class="s0">return </span><span class="s1">dummy.next</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 143. 重排链表</span>
+     <span class="s2">* 给定一个单链表 L 的头节点 head ，单链表 L 表示为：</span>
+     <span class="s2">* L0 → L1 → … → Ln - 1 → Ln</span>
+     <span class="s2">* 请将其重新排列后变为：</span>
+     <span class="s2">* L0 → Ln → L1 → Ln - 1 → L2 → Ln - 2 → …</span>
+     <span class="s2">* 不能只是单纯的改变节点内部的值，而是需要实际的进行节点交换。</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/reorder-list/description/?envType=list&amp;envId=kb1y1iQ5&quot;&gt;</span><span class="s2">LeetCode</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">*/</span>
+    <span class="s0">static void </span><span class="s1">reorderList(ListNode head) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode fast = head.next</span><span class="s0">;</span>
+        <span class="s1">ListNode slow = head</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(fast != </span><span class="s0">null </span><span class="s1">&amp;&amp; fast.next != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">fast = fast.next.next</span><span class="s0">;</span>
+            <span class="s1">slow = slow.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode right = slow.next</span><span class="s0">;</span>
+        <span class="s1">slow.next = </span><span class="s0">null;</span>
+        <span class="s1">ListNode pre = </span><span class="s0">null;</span>
+        <span class="s0">while </span><span class="s1">(right != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">ListNode next = right.next</span><span class="s0">;</span>
+            <span class="s1">right.next = pre</span><span class="s0">;</span>
+            <span class="s1">pre = right</span><span class="s0">;</span>
+            <span class="s1">right = next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode first = head</span><span class="s0">;</span>
+        <span class="s1">ListNode second = pre</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(second != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">ListNode temp1 = first.next</span><span class="s0">;</span>
+            <span class="s1">ListNode temp2 = second.next</span><span class="s0">;</span>
+            <span class="s1">first.next = second</span><span class="s0">;</span>
+            <span class="s1">second.next = temp1</span><span class="s0">;</span>
+            <span class="s1">first = temp1</span><span class="s0">;</span>
+            <span class="s1">second = temp2</span><span class="s0">;</span>
+        <span class="s1">}</span>
+    <span class="s1">}</span>
+
+    <span class="s0">static void </span><span class="s1">reorderList2(ListNode head) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return;</span>
+        <span class="s1">}</span>
+        <span class="s1">List&lt;ListNode&gt; list = </span><span class="s0">new </span><span class="s1">ArrayList&lt;&gt;()</span><span class="s0">;</span>
+        <span class="s1">ListNode node = head</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(node != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">list.add(node)</span><span class="s0">;</span>
+            <span class="s1">node = node.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">int </span><span class="s1">i = </span><span class="s5">0</span><span class="s0">, </span><span class="s1">j = list.size() - </span><span class="s5">1</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(i &lt; j) {</span>
+            <span class="s1">list.get(i).next = list.get(j)</span><span class="s0">;</span>
+            <span class="s1">i++</span><span class="s0">;</span>
+            <span class="s0">if </span><span class="s1">(i == j) {</span>
+                <span class="s0">break;</span>
+            <span class="s1">}</span>
+            <span class="s1">list.get(j).next = list.get(i)</span><span class="s0">;</span>
+            <span class="s1">j--</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">list.get(i).next = </span><span class="s0">null;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 1019. 链表中的下一个更大节点</span>
+     <span class="s2">* 给定一个长度为 n 的链表 head</span>
+     <span class="s2">* 对于列表中的每个节点，查找下一个 更大节点 的值。也就是说，对于每个节点，找到它旁边的第一个节点的值，这个节点的值 严格大于 它的值。</span>
+     <span class="s2">* 返回一个整数数组 answer ，其中 answer[i] 是第 i 个节点( 从1开始 )的下一个更大的节点的值。如果第 i 个节点没有下一个更大的节点，设置 answer[i] = 0 。</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/next-greater-node-in-linked-list/description/?envType=list&amp;envId=kb1y1iQ5&quot;&gt;</span><span class="s2">LeetCode</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">*/</span>
+    <span class="s0">static int</span><span class="s1">[] nextLargerNodes(ListNode head) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return new int</span><span class="s1">[</span><span class="s5">0</span><span class="s1">]</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">if </span><span class="s1">(head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return new int</span><span class="s1">[]{</span><span class="s5">0</span><span class="s1">}</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode node = head</span><span class="s0">;</span>
+        <span class="s1">ListNode pre = </span><span class="s0">null;</span>
+        <span class="s0">int </span><span class="s1">length = </span><span class="s5">0</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(node != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">length++</span><span class="s0">;</span>
+            <span class="s1">ListNode next = node.next</span><span class="s0">;</span>
+            <span class="s1">node.next = pre</span><span class="s0">;</span>
+            <span class="s1">pre = node</span><span class="s0">;</span>
+            <span class="s1">node = next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">int</span><span class="s1">[] res = </span><span class="s0">new int</span><span class="s1">[length]</span><span class="s0">;</span>
+        <span class="s0">int </span><span class="s1">i = length - </span><span class="s5">1</span><span class="s0">;</span>
+        <span class="s1">Deque&lt;Integer&gt; stack = </span><span class="s0">new </span><span class="s1">ArrayDeque&lt;&gt;()</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(pre != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">while </span><span class="s1">(!stack.isEmpty() &amp;&amp; stack.peek() &lt;= pre.val) {</span>
+                <span class="s1">stack.pop()</span><span class="s0">;</span>
+            <span class="s1">}</span>
+            <span class="s1">res[i--] = stack.isEmpty() ? </span><span class="s5">0 </span><span class="s1">: stack.peek()</span><span class="s0">;</span>
+            <span class="s1">stack.push(pre.val)</span><span class="s0">;</span>
+            <span class="s1">pre = pre.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">return </span><span class="s1">res</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s0">static int</span><span class="s1">[] nextLargerNodes2(ListNode head) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return new int</span><span class="s1">[</span><span class="s5">0</span><span class="s1">]</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">if </span><span class="s1">(head.next == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return new int</span><span class="s1">[]{</span><span class="s5">0</span><span class="s1">}</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode cur = head</span><span class="s0">;</span>
+        <span class="s0">int </span><span class="s1">length = </span><span class="s5">0</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(cur != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">cur = cur.next</span><span class="s0">;</span>
+            <span class="s1">length++</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">Deque&lt;</span><span class="s0">int</span><span class="s1">[]&gt; stack = </span><span class="s0">new </span><span class="s1">ArrayDeque&lt;&gt;()</span><span class="s0">;</span>
+        <span class="s0">int</span><span class="s1">[] res = </span><span class="s0">new int</span><span class="s1">[length]</span><span class="s0">;</span>
+        <span class="s0">int </span><span class="s1">i = </span><span class="s5">0</span><span class="s0">;</span>
+        <span class="s0">for </span><span class="s1">(ListNode node = head</span><span class="s0">; </span><span class="s1">node != </span><span class="s0">null; </span><span class="s1">node = node.next) {</span>
+            <span class="s0">while </span><span class="s1">(!stack.isEmpty() &amp;&amp; stack.peek()[</span><span class="s5">1</span><span class="s1">] &lt; node.val) {</span>
+                <span class="s1">res[stack.pop()[</span><span class="s5">0</span><span class="s1">]] = stack.pop()[</span><span class="s5">1</span><span class="s1">]</span><span class="s0">;</span>
+            <span class="s1">}</span>
+            <span class="s1">stack.push(</span><span class="s0">new int</span><span class="s1">[]{i++</span><span class="s0">, </span><span class="s1">node.val})</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">return </span><span class="s1">res</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 61. 旋转链表</span>
+     <span class="s2">* 给你一个链表的头节点 head ，旋转链表，将链表每个节点向右移动 k 个位置。</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/rotate-list/description/?envType=list&amp;envId=kb1y1iQ5&quot;&gt;</span><span class="s2">LeetCode</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode rotateRight(ListNode head</span><span class="s0">, int </span><span class="s1">k) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s0">return null;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode node = head</span><span class="s0">;</span>
+        <span class="s1">ListNode end = </span><span class="s0">null;</span>
+        <span class="s0">int </span><span class="s1">length = </span><span class="s5">0</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(node != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">end = node</span><span class="s0">;</span>
+            <span class="s1">node = node.next</span><span class="s0">;</span>
+            <span class="s1">length++</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">end.next = head</span><span class="s0">;</span>
+        <span class="s0">int </span><span class="s1">n = length - k % length</span><span class="s0">;</span>
+        <span class="s0">for </span><span class="s1">(</span><span class="s0">int </span><span class="s1">i = </span><span class="s5">0</span><span class="s0">; </span><span class="s1">i &lt; n</span><span class="s0">; </span><span class="s1">i++) {</span>
+            <span class="s1">end = end.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode newHead = end.next</span><span class="s0">;</span>
+        <span class="s1">end.next = </span><span class="s0">null;</span>
+        <span class="s0">return </span><span class="s1">newHead</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 23. 合并 K 个升序链表</span>
+     <span class="s2">* 给你一个链表数组，每个链表都已经按升序排列。</span>
+     <span class="s2">* 请你将所有链表合并到一个升序链表中，返回合并后的链表。</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/merge-k-sorted-lists/description/?envType=list&amp;envId=kb1y1iQ5&quot;&gt;</span><span class="s2">LeetCode</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode mergeKLists(ListNode[] lists) {</span>
+        <span class="s0">if </span><span class="s1">(lists == </span><span class="s0">null </span><span class="s1">|| lists.length == </span><span class="s5">0</span><span class="s1">) {</span>
+            <span class="s0">return null;</span>
+        <span class="s1">}</span>
+        <span class="s0">int </span><span class="s1">capacity = lists.length</span><span class="s0">;</span>
+        <span class="s1">PriorityQueue&lt;ListNode&gt; queue = </span><span class="s0">new </span><span class="s1">PriorityQueue&lt;&gt;(capacity</span><span class="s0">, </span><span class="s1">Comparator.comparingInt(o -&gt; o.val))</span><span class="s0">;</span>
+        <span class="s0">for </span><span class="s1">(ListNode node : lists) {</span>
+            <span class="s1">queue.offer(node)</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode dummy = </span><span class="s0">new </span><span class="s1">ListNode(-</span><span class="s5">1</span><span class="s1">)</span><span class="s0">;</span>
+        <span class="s1">ListNode head = dummy</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(!queue.isEmpty()) {</span>
+            <span class="s1">ListNode node = queue.poll()</span><span class="s0">;</span>
+            <span class="s1">head.next = node</span><span class="s0">;</span>
+            <span class="s1">head = head.next</span><span class="s0">;</span>
+            <span class="s0">if </span><span class="s1">(node.next != </span><span class="s0">null</span><span class="s1">) {</span>
+                <span class="s1">queue.offer(node.next)</span><span class="s0">;</span>
+            <span class="s1">}</span>
+        <span class="s1">}</span>
+        <span class="s0">return </span><span class="s1">dummy.next</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s0">static </span><span class="s1">ListNode mergeKLists2(ListNode[] lists) {</span>
+        <span class="s0">if </span><span class="s1">(lists == </span><span class="s0">null </span><span class="s1">|| lists.length == </span><span class="s5">0</span><span class="s1">) {</span>
+            <span class="s0">return null;</span>
+        <span class="s1">}</span>
+        <span class="s0">if </span><span class="s1">(lists.length == </span><span class="s5">1</span><span class="s1">) {</span>
+            <span class="s0">return </span><span class="s1">lists[</span><span class="s5">0</span><span class="s1">]</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode head = </span><span class="s0">null;</span>
+        <span class="s0">for </span><span class="s1">(ListNode node : lists) {</span>
+            <span class="s1">head = mergeTwoLists(head</span><span class="s0">, </span><span class="s1">node)</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">return </span><span class="s1">head</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s0">static </span><span class="s1">ListNode mergeKLists3(ListNode[] lists) {</span>
+        <span class="s0">if </span><span class="s1">(lists == </span><span class="s0">null </span><span class="s1">|| lists.length == </span><span class="s5">0</span><span class="s1">) {</span>
+            <span class="s0">return null;</span>
+        <span class="s1">}</span>
+        <span class="s0">if </span><span class="s1">(lists.length == </span><span class="s5">1</span><span class="s1">) {</span>
+            <span class="s0">return </span><span class="s1">lists[</span><span class="s5">0</span><span class="s1">]</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">return </span><span class="s1">mergeKLists3(lists</span><span class="s0">, </span><span class="s5">0</span><span class="s0">, </span><span class="s1">lists.length - </span><span class="s5">1</span><span class="s1">)</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s0">private static </span><span class="s1">ListNode mergeKLists3(ListNode[] lists</span><span class="s0">, int </span><span class="s1">l</span><span class="s0">, int </span><span class="s1">r) {</span>
+        <span class="s0">if </span><span class="s1">(l == r) {</span>
+            <span class="s0">return </span><span class="s1">lists[l]</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">if </span><span class="s1">(l &gt; r) {</span>
+            <span class="s0">return null;</span>
+        <span class="s1">}</span>
+        <span class="s0">int </span><span class="s1">mid = (l + r) &gt;&gt; </span><span class="s5">1</span><span class="s0">;</span>
+        <span class="s1">ListNode first = mergeKLists3(lists</span><span class="s0">, </span><span class="s1">l</span><span class="s0">, </span><span class="s1">mid)</span><span class="s0">;</span>
+        <span class="s1">ListNode second = mergeKLists3(lists</span><span class="s0">, </span><span class="s1">mid + </span><span class="s5">1</span><span class="s0">, </span><span class="s1">r)</span><span class="s0">;</span>
+        <span class="s0">return </span><span class="s1">mergeTwoLists(first</span><span class="s0">, </span><span class="s1">second)</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* 25. K 个一组翻转链表</span>
+     <span class="s2">* 给你链表的头节点 head ，每 k 个节点一组进行翻转，请你返回修改后的链表。</span>
+     <span class="s2">* k 是一个正整数，它的值小于或等于链表的长度。如果节点总数不是 k 的整数倍，那么请将最后剩余的节点保持原有顺序。</span>
+     <span class="s2">* 你不能只是单纯的改变节点内部的值，而是需要实际进行节点交换。</span>
+     <span class="s2">* </span><span class="s4">&lt;a href=&quot;https://leetcode.cn/problems/reverse-nodes-in-k-group/?envType=list&amp;envId=kb1y1iQ5&quot;&gt;</span><span class="s2">LeetCode</span><span class="s4">&lt;/a&gt;</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode reverseKGroup(ListNode head</span><span class="s0">, int </span><span class="s1">k) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null </span><span class="s1">|| k == </span><span class="s5">1</span><span class="s1">) {</span>
+            <span class="s0">return </span><span class="s1">head</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode node = head</span><span class="s0">;</span>
+        <span class="s0">int </span><span class="s1">length = </span><span class="s5">0</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(node != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">node = node.next</span><span class="s0">;</span>
+            <span class="s1">length++</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">int </span><span class="s1">n = length / k</span><span class="s0">;</span>
+        <span class="s1">ListNode dummy = </span><span class="s0">new </span><span class="s1">ListNode(-</span><span class="s5">1</span><span class="s1">)</span><span class="s0">;</span>
+        <span class="s1">dummy.next = head</span><span class="s0">;</span>
+        <span class="s1">ListNode pre = dummy</span><span class="s0">;</span>
+        <span class="s0">for </span><span class="s1">(</span><span class="s0">int </span><span class="s1">i = </span><span class="s5">0</span><span class="s0">; </span><span class="s1">i &lt; n</span><span class="s0">; </span><span class="s1">i++) {</span>
+            <span class="s1">ListNode start = pre.next</span><span class="s0">;</span>
+            <span class="s1">ListNode then = start.next</span><span class="s0">;</span>
+            <span class="s0">for </span><span class="s1">(</span><span class="s0">int </span><span class="s1">j = </span><span class="s5">1</span><span class="s0">; </span><span class="s1">j &lt; k</span><span class="s0">; </span><span class="s1">j++) {</span>
+                <span class="s1">start.next = then.next</span><span class="s0">;</span>
+                <span class="s1">then.next = pre.next</span><span class="s0">;</span>
+                <span class="s1">pre.next = then</span><span class="s0">;</span>
+                <span class="s1">then = start.next</span><span class="s0">;</span>
+            <span class="s1">}</span>
+            <span class="s1">pre = start</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">return </span><span class="s1">dummy.next</span><span class="s0">;</span>
+    <span class="s1">}</span>
+
+    <span class="s2">/**</span>
+     <span class="s2">* K 个一组翻转链表II</span>
+     <span class="s2">* 给你链表的头节点 head ，每 k 个节点一组进行翻转，请你返回修改后的链表。</span>
+     <span class="s2">* k 是一个正整数，它的值小于或等于链表的长度。如果节点总数不是 k 的整数倍，那么请将前面剩余的节点保持原有顺序。</span>
+     <span class="s2">*/</span>
+    <span class="s0">static </span><span class="s1">ListNode reverseKGroupII(ListNode head</span><span class="s0">, int </span><span class="s1">k) {</span>
+        <span class="s0">if </span><span class="s1">(head == </span><span class="s0">null </span><span class="s1">|| head.next == </span><span class="s0">null </span><span class="s1">|| k == </span><span class="s5">1</span><span class="s1">) {</span>
+            <span class="s0">return </span><span class="s1">head</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode node = head</span><span class="s0">;</span>
+        <span class="s0">int </span><span class="s1">length = </span><span class="s5">0</span><span class="s0">;</span>
+        <span class="s0">while </span><span class="s1">(node != </span><span class="s0">null</span><span class="s1">) {</span>
+            <span class="s1">node = node.next</span><span class="s0">;</span>
+            <span class="s1">length++</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s1">ListNode dummy = </span><span class="s0">new </span><span class="s1">ListNode(-</span><span class="s5">1</span><span class="s1">)</span><span class="s0">;</span>
+        <span class="s1">dummy.next = head</span><span class="s0">;</span>
+        <span class="s1">ListNode pre = dummy</span><span class="s0">;</span>
+        <span class="s0">for </span><span class="s1">(</span><span class="s0">int </span><span class="s1">i = </span><span class="s5">0</span><span class="s0">; </span><span class="s1">i &lt; length % k</span><span class="s0">; </span><span class="s1">i++) {</span>
+            <span class="s1">pre = pre.next</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">int </span><span class="s1">n = length / k</span><span class="s0">;</span>
+        <span class="s0">for </span><span class="s1">(</span><span class="s0">int </span><span class="s1">i = </span><span class="s5">0</span><span class="s0">; </span><span class="s1">i &lt; n</span><span class="s0">; </span><span class="s1">i++) {</span>
+            <span class="s1">ListNode start = pre.next</span><span class="s0">;</span>
+            <span class="s1">ListNode then = start.next</span><span class="s0">;</span>
+            <span class="s0">for </span><span class="s1">(</span><span class="s0">int </span><span class="s1">j = </span><span class="s5">1</span><span class="s0">; </span><span class="s1">j &lt; k</span><span class="s0">; </span><span class="s1">j++) {</span>
+                <span class="s1">start.next = then.next</span><span class="s0">;</span>
+                <span class="s1">then.next = pre.next</span><span class="s0">;</span>
+                <span class="s1">pre.next = then</span><span class="s0">;</span>
+                <span class="s1">then = start.next</span><span class="s0">;</span>
+            <span class="s1">}</span>
+            <span class="s1">pre = start</span><span class="s0">;</span>
+        <span class="s1">}</span>
+        <span class="s0">return </span><span class="s1">dummy.next</span><span class="s0">;</span>
+    <span class="s1">}</span>
+<span class="s1">}</span>
+
+
+
+
+
+
+
+
+
+</pre>
+</body>
+</html>

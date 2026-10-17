@@ -494,10 +494,11 @@ class LinkedList {
             }
             if (pre.next == cur) {
                 pre = pre.next;
+                node = node.next;
             } else {
+                node = cur.next;
                 pre.next = cur.next;
             }
-            node = node.next;
         }
         return dummy.next;
     }

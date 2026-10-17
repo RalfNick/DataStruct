@@ -1030,7 +1030,8 @@ public class MyTree {
     static int getMinimumDifference(TreeNode root) {
         res = Integer.MAX_VALUE;
         pre = -1;
-        return 0;
+        getMinimumDifferenceInternal(root);
+        return res;
     }
 
     private static void getMinimumDifferenceInternal(TreeNode root) {
@@ -1348,6 +1349,29 @@ public class MyTree {
             return sum;
         }
         return sumNumbersDfs(root.left, sum) + sumNumbersDfs(root.right, sum);
+    }
+
+    /**
+     * 114. 二叉树展开为链表
+     * <a href="https://leetcode.cn/problems/flatten-binary-tree-to-linked-list/description/?envType=problem-list-v2&envId=TBxUr5QH/">Leet Code</a>
+     */
+    public void flatten(TreeNode root) {
+        if (root == null) {
+            return;
+        }
+        TreeNode cur = root;
+        while (cur != null) {
+            if (cur.left != null) {
+                TreeNode l = cur.left;
+                while (l.right != null) {
+                    l = l.right;
+                }
+                l.right = cur.right;
+                cur.right = cur.left;
+                cur.left = null;
+            }
+            cur = cur.right;
+        }
     }
 
     /**
