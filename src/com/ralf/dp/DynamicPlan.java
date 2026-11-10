@@ -1,5 +1,7 @@
 package com.ralf.dp;
 
+import com.ralf.tree.MyTree;
+
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -111,6 +113,39 @@ public class DynamicPlan {
             b = res;
         }
         return res;
+    }
+
+    private static class Pair<K, V> {
+        K key;
+        V value;
+        Pair(K key, V value) {
+            this.key = key;
+            this.value = value;
+        }
+    }
+    /**
+     * 买卖股票的最佳时机，求买入和卖出时机，使得利润最大
+     * 给定一个数组 prices ，它的第 i 个元素 prices[i] 表示一支给定股票第 i 天的价格。
+     */
+    public static Pair<Integer, Integer> bestTrade(int[] prices) {
+        if (prices == null || prices.length < 2) {
+            return null;
+        }
+        int buy = 0;
+        int sell = 1;
+        int profit = 0;
+        for (int i = 1; i < prices.length; i++) {
+            int temp = prices[i] - prices[buy];
+            if (temp > profit) {
+                profit = temp;
+                sell = i;
+            }
+            if (prices[i] < prices[buy]) {
+                buy = i;
+            }
+        }
+        return new Pair<>(buy, sell);
+
     }
 
     /**

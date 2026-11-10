@@ -154,7 +154,7 @@ public class BinarySearch {
      */
     static int peakIndexInMountainArray(int[] arr) {
         int left = 0;
-        int right = arr.length - 2;
+        int right = arr.length - 1;
         while (left < right) {
             int mid = (left + right) / 2;
             if (arr[mid] > arr[mid + 1]) {
