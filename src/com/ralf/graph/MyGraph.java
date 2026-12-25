@@ -74,12 +74,13 @@ public class MyGraph {
             int index = queue.poll();
             count++;
             List<Integer> list = map.get(index);
-            if (list != null) {
-                for (int temp : list) {
-                    inDegree[temp]--;
-                    if (inDegree[temp] == 0) {
-                        queue.offer(temp);
-                    }
+            if (list == null) {
+                continue;
+            }
+            for (int temp : list) {
+                inDegree[temp]--;
+                if (inDegree[temp] == 0) {
+                    queue.offer(temp);
                 }
             }
         }

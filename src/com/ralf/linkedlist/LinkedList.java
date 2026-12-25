@@ -10,6 +10,7 @@ class LinkedList {
     static class ListNode {
         public int val;
         public ListNode next;
+        public ListNode random;
 
         public ListNode(int val) {
             this.val = val;
@@ -960,6 +961,21 @@ class LinkedList {
             pre = start;
         }
         return dummy.next;
+    }
+
+    private Map<ListNode, ListNode> visitedHash = new HashMap<>();
+    public ListNode copyRandomList(ListNode head) {
+        if (head == null) {
+            return null;
+        }
+        if (this.visitedHash.containsKey(head)) {
+            return visitedHash.get(head);
+        }
+        ListNode node = new ListNode(head.val);
+        visitedHash.put(head, node);
+        node.next = copyRandomList(head.next);
+        node.random = copyRandomList(head.random);
+        return node;
     }
 }
 

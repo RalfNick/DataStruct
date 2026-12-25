@@ -821,6 +821,52 @@ public class MyArrayList {
     }
 
     /**
+     * Sort Colors II
+     * Given an array of n objects with k different colors (numbered from 1 to k), sort them so that objects of the same color are adjacent, with the colors in the order 1, 2, ... k.
+     *
+     * @param colors
+     * @param k
+     */
+    public void sortColors2TwoPass(int[] colors, int k) {
+        int[] count = new int[k];
+        for (int color : colors) {
+            count[color - 1]++;
+        }
+        int index = 0;
+        for (int i = 0; i < k; i++) {
+            while (count[i] > 0) {
+                colors[index++] = i + 1;
+                count[i]--;
+            }
+        }
+    }
+
+
+    public void sortColors2TwoPassV2(int[] colors, int k) {
+        int min = 1, max = k;
+        int pl = 0, pr = colors.length - 1;
+        int i = 0;
+        while (min < max) {
+            while (i <= pr) {
+                if (colors[i] == min) {
+                    swap(colors, i, min);
+                    i++;
+                    pl++;
+                } else if (colors[i] == max) {
+                    swap(colors, i, max);
+                    pr--;
+                } else {
+                    i++;
+                }
+            }
+            i = pl;
+            min++;
+            max--;
+        }
+    }
+
+
+    /**
      * 11. 盛最多水的容器
      * 给定一个长度为 n 的整数数组 height 。有 n 条垂线，第 i 条线的两个端点是 (i, 0) 和 (i, height[i]) 。
      * 找出其中的两条线，使得它们与 x 轴共同构成的容器可以容纳最多的水。
@@ -1391,6 +1437,23 @@ public class MyArrayList {
         return res == Integer.MAX_VALUE ? -1 : res;
     }
 
+    public int minSubArrayLenV2(int target, int[] nums) {
+        int res = Integer.MAX_VALUE;
+        int end = 0, start = 0;
+        int len = nums.length;
+        int sum = 0;
+        while (end < len) {
+            sum += nums[end];
+            while (sum >= target) {
+                res = Math.min(res, end - start + 1);
+                sum -= nums[start];
+                start++;
+            }
+            end++;
+        }
+        return res == Integer.MAX_VALUE ? 0 : res;
+    }
+
     /**
      * 560. 和为 K 的子数组
      */
@@ -1433,6 +1496,29 @@ public class MyArrayList {
     }
 
     /**
+     * 525. 连续数组
+     */
+    public int findMaxLength(int[] nums) {
+        if (nums == null || nums.length < 1) {
+            return 0;
+        }
+        int res = 0;
+        Map<Integer, Integer> map = new HashMap<>();
+        int sum = 0;
+        map.put(0, -1);
+        for (int i = 0; i < nums.length; i++) {
+            int tmp = nums[i] == 0 ? -1 : 1;
+            sum += tmp;
+            if (map.containsKey(sum)) {
+                res = Math.max(res, i - map.get(sum));
+            } else {
+                map.put(sum, i);
+            }
+        }
+        return res;
+    }
+
+    /**
      * 4. 寻找两个正序数组的中位数
      */
     public double findMedianSortedArrays(int[] nums1, int[] nums2) {
@@ -1459,6 +1545,61 @@ public class MyArrayList {
         }
         return 0;
     }
+
+    /**
+     * 1229
+     * 给定两个人的空闲时间表：slots1 和 slots2，以及会议的预计持续时间 duration，请你为他们安排 时间段最早 且合适的会议时间。
+     * 如果没有满足要求的会议时间，就请返回一个 空数组。
+     * 「空闲时间」的格式是 [start, end]，由开始时间 start 和结束时间 end 组成，表示从 start 开始，到 end 结束。
+     * 题目保证数据有效：同一个人的空闲时间不会出现交叠的情况，也就是说，对于同一个人的两个空闲时间 [start1, end1] 和 [start2, end2]，要么 start1 > end2，要么 start2 > end1。
+     */
+    public List<Integer> minAvailableDuration(int[][] slots1, int[][] slots2, int duration) {
+        if (slots1 == null || slots1.length < 1 || slots2 == null || slots2.length < 1) {
+            return new ArrayList<>();
+        }
+        Arrays.sort(slots1, (a, b) -> a[0] - b[0]);
+        Arrays.sort(slots2, (a, b) -> a[0] - b[0]);
+        int i = 0, j = 0;
+        int m = slots1.length, n = slots2.length;
+        while (i < m && j < n) {
+            int left = Math.max(slots1[i][0], slots2[j][0]);
+            int right = Math.min(slots1[i][1], slots2[j][1]);
+            if (right - left >= duration) {
+                return Arrays.asList(left, left + duration);
+            }
+            if (slots1[i][1] < slots2[j][1]) {
+                i++;
+            } else {
+                j++;
+            }
+        }
+        return new ArrayList<>();
+    }
+
+    /**
+     * 2090. 半径为 k 的子数组平均值
+     */
+    public int[] getAverages(int[] nums, int k) {
+        if (nums == null || nums.length < 1) {
+            return null;
+        }
+        int[] av = new int[nums.length];
+        Arrays.fill(av, -1);
+        if (nums.length < k) {
+            return av;
+        }
+        long sum = 0;
+        for (int i = 0; i < nums.length; i++) {
+            sum += nums[i];
+            if (i < 2 * k) {
+                continue;
+            }
+            av[i - k] = (int) (sum / (2 * k + 1));
+            sum -= nums[i - 2 * k];
+        }
+        return av;
+    }
+
 }
 
 

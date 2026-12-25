@@ -1,6 +1,7 @@
 package com.ralf.string;
 
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.Map;
 
 public class MyString {
@@ -178,5 +179,105 @@ public class MyString {
             sb.append(carry);
         }
         return sb.reverse().toString();
+    }
+
+    /**
+     * 给定两个字符串 s 和 t ，如果它们的编辑距离为 1 ，则返回 true ，否则返回 false 。
+     * 字符串 s 和字符串 t 之间满足编辑距离等于 1 有三种可能的情形：
+     * 往 s 中插入 恰好一个 字符得到 t
+     * 从 s 中删除 恰好一个 字符得到 t
+     * 在 s 中用 一个不同的字符 替换 恰好一个 字符得到 t
+     */
+    public boolean isOneEditDistance(String s, String t) {
+        int m = s.length();
+        int n = t.length();
+        if (m < n) {
+            return isOneEditDistance(t, s);
+        }
+        if (m - n > 1) {
+            return false;
+        }
+        for (int i = 0; i < n; i++) {
+            if (s.charAt(i) != t.charAt(i)) {
+                return m == n ?
+                        s.substring(i + 1).equals(t.substring(i + 1))
+                        : s.substring(i + 1).equals(t.substring(i));
+            }
+
+        }
+        return m == n + 1;
+    }
+
+    private static class Encrypter {
+
+        String[] map = new String[26];
+        Map<String, Integer> cnt = new HashMap<>();
+
+        public Encrypter(char[] keys, String[] values, String[] dictionary) {
+            for (var i = 0; i < keys.length; i++)
+                map[keys[i] - 'a'] = values[i];
+            for (var s : dictionary) {
+                var e = encrypt(s);
+                cnt.put(e, cnt.getOrDefault(e, 0) + 1);
+            }
+        }
+
+        public String encrypt(String word1) {
+            var res = new StringBuilder();
+            for (var i = 0; i < word1.length(); i++) {
+                var s = map[word1.charAt(i) - 'a'];
+                if (s == null) return "";
+                res.append(s);
+            }
+            return res.toString();
+        }
+
+        public int decrypt(String word2) {
+            return cnt.getOrDefault(word2, 0);
+        }
+
+    }
+
+    /**
+     * 76. 最小覆盖子串
+     */
+    public String minWindow(String s, String t) {
+        Map<Character, Integer> tMap = new HashMap<>();
+        Map<Character, Integer> sMap = new HashMap<>();
+        char[] tCharArray = t.toCharArray();
+        for (char ch : tCharArray) {
+            tMap.put(ch, tMap.getOrDefault(ch, 0) + 1);
+        }
+        int i = 0, j = -1;
+        int sLen = s.length();
+        int len = Integer.MAX_VALUE;
+        int l = -1, r = -1;
+        while (j < sLen) {
+            ++j;
+            if (j < sLen && tMap.containsKey(s.charAt(j))) {
+                sMap.put(s.charAt(j), sMap.getOrDefault(s.charAt(j), 0) + 1);
+            }
+            while (check(tMap, sMap) && i <= j) {
+                if (j - i + 1 < len) {
+                    len = j - i + 1;
+                    l = i;
+                    r = i + len;
+                }
+                if (tMap.containsKey(s.charAt(i))) {
+                    sMap.put(s.charAt(i), sMap.getOrDefault(s.charAt(i), 0) - 1);
+                }
+                i++;
+            }
+        }
+        return l == -1 ? "" : s.substring(l, r);
+    }
+
+    private boolean check(Map<Character, Integer> tMap, Map<Character, Integer> sMap) {
+        for (Map.Entry<Character, Integer> entry : tMap.entrySet()) {
+            if (sMap.getOrDefault(entry.getKey(), 0) < entry.getValue()) {
+                return false;
+            }
+        }
+        return true;
     }
 }

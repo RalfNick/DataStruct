@@ -1,5 +1,7 @@
 package com.ralf.greedy;
 
+import java.util.*;
+
 public class Greedy {
 
     /**
@@ -27,4 +29,64 @@ public class Greedy {
         }
         return result >= 0 ? index : -1;
     }
+
+    /**
+     * 2365. 任务调度器 II
+     */
+    public long taskSchedulerII(int[] tasks, int space) {
+        Map<Integer, Long> lastDay = new HashMap<>();
+        long day = 0;
+        for (int task : tasks) {
+            day++;
+            if (lastDay.containsKey(task)) {
+                long prev = lastDay.get(task);
+                day = Math.max(day, prev + space + 1);
+            }
+            lastDay.put(task, day);
+        }
+        return day;
+    }
+
+    /**
+     * 1733. 需要教语言的最少人数
+     */
+    public int minimumTeachings(int n, int[][] languages, int[][] friendships) {
+        Set<Integer> set = new HashSet<>();
+        for (int[] friendShip : friendships) {
+            boolean canConnect = false;
+            Map<Integer, Integer> map = new HashMap<>();
+            int first = friendShip[0] - 1;
+            int second = friendShip[1] - 1;
+            for (int language : languages[first]) {
+                map.put(language, 1);
+            }
+            for (int language : languages[second]) {
+                if (map.containsKey(language)) {
+                    canConnect = true;
+                    break;
+                }
+            }
+            if (canConnect) {
+                continue;
+            }
+            set.add(first);
+            set.add(second);
+        }
+        int max = 0;
+        int[] languageArr = new int[n + 1];
+        for (int p : set) {
+            for (int lan : languages[p]) {
+                languageArr[lan]++;
+                max = Math.max(max, languageArr[lan]);
+            }
+        }
+        return set.size() - max;
+    }
 }
+
+
+
+
+
+
+
